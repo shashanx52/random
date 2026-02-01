@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhargavi ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5A7C;
+            --secondary: #D4A5A5;
+            --accent: #FFC4D0;
+            --dark: #2C1810;
+            --cream: #FFF8F0;
+            --gold: #D4AF37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 196, 208, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 90, 124, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(212, 165, 165, 0.25) 0%, transparent 50%);
+            animation: floatBackground 20s ease-in-out infinite;
+        }
+
+        @keyframes floatBackground {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        /* Floating Hearts */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--accent);
+            opacity: 0;
+            animation: floatUp 8s ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20vh) rotate(360deg);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: clamp(4rem, 12vw, 9rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(139, 90, 124, 0.1);
+            animation: scaleIn 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--secondary);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Love Notes Section */
+        .section {
+            padding: 5rem 2rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        .notes-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        .note-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 240, 0.95));
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 30px rgba(139, 90, 124, 0.15),
+                0 0 0 1px rgba(212, 175, 55, 0.1);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        .note-card:nth-child(1) { animation-delay: 0.1s; }
+        .note-card:nth-child(2) { animation-delay: 0.2s; }
+        .note-card:nth-child(3) { animation-delay: 0.3s; }
+        .note-card:nth-child(4) { animation-delay: 0.4s; }
+        .note-card:nth-child(5) { animation-delay: 0.5s; }
+        .note-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .note-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 20px 50px rgba(139, 90, 124, 0.25),
+                0 0 0 2px var(--gold);
+            border-color: var(--accent);
+        }
+
+        .note-card::before {
+            content: '♡';
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 2.5rem;
+            color: var(--accent);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(0.95); }
+        }
+
+        .note-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .note-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .note-text {
+            font-size: 1.1rem;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--secondary), var(--primary));
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+            animation-delay: 0.2s;
+        }
+
+        .timeline-item:nth-child(even) {
+            animation-delay: 0.4s;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(139, 90, 124, 0.15);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(139, 90, 124, 0.25);
+        }
+
+        .timeline-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border: 4px solid var(--cream);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--accent);
+            z-index: 1;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 4px rgba(255, 196, 208, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(255, 196, 208, 0.8);
+            }
+        }
+
+        /* Reasons Section */
+        .reasons-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reason-item {
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 240, 0.9));
+            padding: 2rem 3rem;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(139, 90, 124, 0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideInRight 0.5s ease-out forwards;
+        }
+
+        .reason-item:nth-child(odd) {
+            transform: translateX(30px);
+            border-left: none;
+            border-right: 5px solid var(--secondary);
+        }
+
+        .reason-item:nth-child(1) { animation-delay: 0.1s; }
+        .reason-item:nth-child(2) { animation-delay: 0.2s; }
+        .reason-item:nth-child(3) { animation-delay: 0.3s; }
+        .reason-item:nth-child(4) { animation-delay: 0.4s; }
+        .reason-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reason-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 30px rgba(139, 90, 124, 0.2);
+        }
+
+        .reason-item:nth-child(odd):hover {
+            transform: translateX(-10px);
+        }
+
+        .reason-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--accent);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .reason-text {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 400;
+        }
+
+        /* Final Message */
+        .final-message {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(139, 90, 124, 0.1), rgba(212, 165, 165, 0.1));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-message::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 196, 208, 0.1) 1%, transparent 1%);
+            background-size: 50px 50px;
+            animation: shimmer 20s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .final-message-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-message h2 {
+            font-family: 'Sacramento', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--primary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .final-message p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--dark);
+            line-height: 2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .signature {
+            font-family: 'Sacramento', cursive;
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Interactive Love Button */
+        .love-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1.5rem 4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(139, 90, 124, 0.3);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .love-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .love-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 90, 124, 0.4);
+        }
+
+        .love-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 60px;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .reason-item {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Custom Cursor Effect */
+        .cursor-glow {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 196, 208, 0.6), transparent);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="hearts-container" id="heartsContainer"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bhargavi</h1>
+            <p class="hero-subtitle">My Universe, My Everything</p>
+            <div class="scroll-indicator">
+                <span style="font-size: 2rem; color: var(--primary);">♡</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Notes Section -->
+    <section class="section">
+        <h2 class="section-title">Little Notes of Love</h2>
+        <div class="notes-grid">
+            <div class="note-card">
+                <div class="note-icon">☀️</div>
+                <h3 class="note-title">My Sunshine</h3>
+                <p class="note-text">Every morning starts with thoughts of you. Your smile is the first thing I want to see and the reason my days are so bright.</p>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🌟</div>
+                <h3 class="note-title">My Inspiration</h3>
+                <p class="note-text">You inspire me to be better every single day. Your strength, kindness, and beautiful soul push me to become the best version of myself.</p>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">💫</div>
+                <h3 class="note-title">My Safe Haven</h3>
+                <p class="note-text">In your arms, I've found my home. With you, I feel completely safe, understood, and loved for exactly who I am.</p>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">🌹</div>
+                <h3 class="note-title">My Forever</h3>
+                <p class="note-text">When I think about the future, all I see is you and me, building a beautiful life together, hand in hand through everything.</p>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">✨</div>
+                <h3 class="note-title">My Magic</h3>
+                <p class="note-text">You've brought magic into my ordinary days. Every moment with you feels like a dream I never want to wake up from.</p>
+            </div>
+
+            <div class="note-card">
+                <div class="note-icon">💝</div>
+                <h3 class="note-title">My Heart</h3>
+                <p class="note-text">You don't just have my heart, Bhargavi – you are my heart. Every beat, every breath, it's all for you and because of you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Timeline -->
+    <section class="section" style="background: rgba(255, 248, 240, 0.5);">
+        <h2 class="section-title">Our Beautiful Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">The First Hello</div>
+                    <p class="timeline-text">The moment I met you, something shifted in my universe. I didn't know then that you would become my everything, but my heart somehow knew.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Falling Deeper</div>
+                    <p class="timeline-text">Every conversation, every laugh, every shared moment made me fall harder. I discovered that you're not just beautiful on the outside, but radiant from within.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">The Confession</div>
+                    <p class="timeline-text">The day I told you how I felt was terrifying and exhilarating. And when you said you felt the same, my whole world lit up with colors I'd never seen before.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Every Day Since</div>
+                    <p class="timeline-text">Each day with you is a new adventure, a new memory, a new reason to be grateful. You've made my life infinitely more beautiful, meaningful, and full of love.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Forever Ahead</div>
+                    <p class="timeline-text">This is just the beginning of our story, and I can't wait to write every chapter with you. Here's to a lifetime of love, laughter, and endless adventures together.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reasons I Love You -->
+    <section class="section">
+        <h2 class="section-title">Infinite Reasons I Love You</h2>
+        <div class="reasons-container">
+            <div class="reason-item">
+                <div class="reason-number">01</div>
+                <p class="reason-text">Your laugh is the most beautiful sound in the world. It lights up every room and fills my heart with pure joy.</p>
+            </div>
+
+            <div class="reason-item">
+                <div class="reason-number">02</div>
+                <p class="reason-text">The way you care for everyone around you with such genuine kindness and compassion amazes me every single day.</p>
+            </div>
+
+            <div class="reason-item">
+                <div class="reason-number">03</div>
+                <p class="reason-text">Your strength and resilience inspire me. Watching you face challenges with grace and determination makes me so proud.</p>
+            </div>
+
+            <div class="reason-item">
+                <div class="reason-number">04</div>
+                <p class="reason-text">The little things you do – your morning messages, the way you remember tiny details, how you make ordinary moments special.</p>
+            </div>
+
+            <div class="reason-item">
+                <div class="reason-number">05</div>
+                <p class="reason-text">Simply because you're you – perfectly imperfect, uniquely wonderful, and absolutely irreplaceable in my life and heart.</p>
+            </div>
+
+            <div class="reason-item">
+                <div class="reason-number">∞</div>
+                <p class="reason-text">Because listing reasons could go on forever. My love for you is infinite, unconditional, and ever-growing with each passing moment.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Message -->
+    <section class="final-message">
+        <div class="final-message-content">
+            <h2>To My Beloved Bhargavi</h2>
+            <p>You are the answer to questions I didn't even know I was asking. You are my best friend, my greatest adventure, my home.</p>
+            <p>Every day I spend with you is the new best day of my life. You make me want to be better, do better, and love harder.</p>
+            <p>Thank you for choosing me, for loving me, for being you. I promise to cherish you, support you, and love you with everything I have, today and always.</p>
+            <button class="love-button" onclick="showLoveMessage()">
+                <span>Click for a Special Message ♡</span>
+            </button>
+            <div class="signature">Forever Yours</div>
+        </div>
+    </section>
+
+    <script>
+        // Floating Hearts Animation
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '♡';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Custom Cursor Glow
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // Love Button Message
+        function showLoveMessage() {
+            const messages = [
+                "I love you more than words can express! ♡",
+                "You're the best thing that ever happened to me! 💕",
+                "My heart belongs to you completely! 💖",
+                "Every moment with you is a treasure! ✨",
+                "You make my world infinitely better! 🌟",
+                "I'm so lucky to have you in my life! 💝"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Create popup
+            const popup = document.createElement('div');
+            popup.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) scale(0);
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white;
+                padding: 3rem 4rem;
+                border-radius: 20px;
+                font-family: 'Playfair Display', serif;
+                font-size: 1.8rem;
+                text-align: center;
+                z-index: 10000;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                animation: popIn 0.5s ease-out forwards;
+            `;
+            popup.innerHTML = `
+                ${randomMessage}
+                <div style="margin-top: 1rem; font-family: 'Sacramento', cursive; font-size: 2.5rem;">♡ ♡ ♡</div>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            setTimeout(() => {
+                popup.style.animation = 'popOut 0.5s ease-in forwards';
+                setTimeout(() => popup.remove(), 500);
+            }, 3000);
+        }
+
+        // Add popup animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes popIn {
+                to {
+                    transform: translate(-50%, -50%) scale(1);
+                }
+            }
+            @keyframes popOut {
+                to {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.note-card, .timeline-item, .reason-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
